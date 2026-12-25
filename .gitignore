@@ -1,0 +1,6 @@
+venv/
+.env
+events_agent/.env
+__pycache__/
+*.pyc
+qdrant_data/
