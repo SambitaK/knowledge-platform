@@ -4,7 +4,7 @@ from qdrant_client.models import VectorParams, Distance, PointStruct
 
 COLLECTION = "events"
 
-# The first run downloads this small model (about 130 MB), so it takes a moment
+
 model = TextEmbedding("BAAI/bge-small-en-v1.5")   # makes vectors of 384 numbers
 client = QdrantClient(url="http://localhost:6333")          # stores data in a local folder
 
@@ -16,13 +16,6 @@ def setup():
             vectors_config=VectorParams(size=384, distance=Distance.COSINE),
         )
 
-
-# def event_to_text(event):
-#     # The sentence we turn into a vector
-#     return (
-#         "Order " + event["order_id"] + " from " + event["source"]
-#         + " is " + event["status"] + ": " + event["message"]
-#     )
 
 def event_to_text(event):
     return event["status"] + ": " + event["message"]

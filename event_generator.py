@@ -24,7 +24,7 @@ def make_event():
     }
 
 
-# NEW: takes a good event and damages it on purpose
+#takes a good event and damages it on purpose
 def make_dirty(event):
     dirty = event.copy()  # copy so the original stays untouched
     problem = random.choice(["missing_field", "messy_text", "bad_date"])
@@ -43,27 +43,7 @@ def make_dirty(event):
     return dirty
 
 
-# # NEW: the endless loop
-# last_event = None
-# print("Generating events... press Ctrl+C to stop")
 
-# try:
-#     while True:
-#         event = make_event()
-#         chance = random.random()  # a number between 0 and 1
-
-#         if chance < 0.15:                                  # 15% of the time: dirty
-#             event = make_dirty(event)
-#         elif chance < 0.25 and last_event is not None:     # 10%: duplicate
-#             event = last_event
-
-#         last_event = event
-#         print(event)
-#         time.sleep(random.uniform(1, 2))                   # wait 1-2 seconds
-# except KeyboardInterrupt:
-#     print("Stopped.")
-
-# The endless loop, now wrapped in a function so other files can use it
 def stream_events():
     last_event = None
     while True:
@@ -80,7 +60,7 @@ def stream_events():
         time.sleep(random.uniform(1, 2))
 
 
-# This block runs only when you run THIS file directly
+
 if __name__ == "__main__":
     print("Generating events... press Ctrl+C to stop")
     try:
